@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="090-create-process-task" author="eurochem-group-test-task">
+        <createTable tableName="PROCESS_TASK">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="ENTITY_TYPE" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ENTITY_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TRANSITION_CODE" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="INITIATOR" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_AT" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="COMPLETED_AT" type="timestamp"/>
+            <column name="TITLE" type="varchar(500)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

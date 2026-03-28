@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://InvoiceDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="invoiceDc"
+                  class="com.eurochem.testtask.entity.Invoice">
+            <fetchPlan extends="_base"/>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="invoiceDc">
+            <entityPicker id="stageField" property="stage">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="numberField" property="number" readOnly="true"/>
+            <comboBox id="statusField" property="status" readOnly="true"/>
+            <dateTimePicker id="dateField" property="date" readOnly="true"/>
+            <textField id="amountField" property="amount" readOnly="true"/>
+            <textField id="vatField" property="vat" readOnly="true"/>
+            <textField id="totalAmountField" property="totalAmount" readOnly="true"/>
+            <textField id="descriptionField" property="description" readOnly="true"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="downloadInvoiceDocxBtn" text="DOCX"/>
+            <button id="declarePaymentBtn" text="msg://com.eurochem.testtask.view.invoice/declarePayment" visible="false"/>
+            <button id="confirmPaymentBtn" text="msg://com.eurochem.testtask.view.invoice/confirmPayment" visible="false"/>
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
+

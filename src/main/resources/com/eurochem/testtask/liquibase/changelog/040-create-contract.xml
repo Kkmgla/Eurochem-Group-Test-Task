@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="040-create-contract" author="eurochem-group-test-task">
+        <createTable tableName="CONTRACT">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="CUSTOMER_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PERFORMER_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CUSTOMER_RESPONSIBLE_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PERFORMER_RESPONSIBLE_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="STATUS_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NUMBER" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="SIGNED_DATE" type="timestamp"/>
+            <column name="TYPE" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DATE_FROM" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DATE_TO" type="timestamp"/>
+            <column name="AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VAT" type="decimal(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TOTAL_AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CUSTOMER_SIGNER" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PERFORMER_SIGNER" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
+

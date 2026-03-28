@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://StageDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="stageDc"
+                  class="com.eurochem.testtask.entity.Stage">
+            <fetchPlan extends="_base">
+                <property name="invoices" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="stageInvoicesDc" property="invoices" fetchPlan="_base"/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="stageDc">
+            <entityPicker id="contractField" property="contract">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="statusField" property="status" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <textField id="nameField" property="name"/>
+            <dateTimePicker id="dateFromField" property="dateFrom"/>
+            <dateTimePicker id="dateToField" property="dateTo"/>
+            <textField id="amountField" property="amount"/>
+            <textField id="vatField" property="vat" readOnly="true"/>
+            <textField id="totalAmountField" property="totalAmount" readOnly="true"/>
+            <textField id="descriptionField" property="description"/>
+        </formLayout>
+        <hbox id="invoiceActions" classNames="buttons-panel">
+            <button id="generateInvoicesBtn" text="msg://com.eurochem.testtask.view.stage/generateInvoices"/>
+        </hbox>
+        <dataGrid id="stageInvoicesDataGrid"
+                  width="100%"
+                  minHeight="12em"
+                  dataContainer="stageInvoicesDc"
+                  allRowsVisible="true">
+            <columns resizable="true">
+                <column property="number"/>
+                <column property="status"/>
+                <column property="amount"/>
+                <column property="vat"/>
+                <column property="totalAmount"/>
+            </columns>
+        </dataGrid>
+        <hbox id="detailActions">
+            <button id="generateCertificateBtn" text="msg://com.eurochem.testtask.view.stage/generateCertificate"/>
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
+

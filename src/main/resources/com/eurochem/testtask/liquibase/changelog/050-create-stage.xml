@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="050-create-stage" author="eurochem-group-test-task">
+        <createTable tableName="STAGE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="CONTRACT_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="STATUS_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DATE_FROM" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DATE_TO" type="timestamp"/>
+            <column name="AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VAT" type="decimal(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TOTAL_AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="varchar(1024)"/>
+        </createTable>
+
+        <createIndex indexName="IDX_STAGE_CONTRACT_NAME_UNQ"
+                     tableName="STAGE" unique="true">
+            <column name="CONTRACT_ID"/>
+            <column name="NAME"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
+

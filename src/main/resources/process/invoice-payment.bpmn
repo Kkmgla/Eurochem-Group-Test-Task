@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             targetNamespace="http://eurochem.testtask/bpm">
+    <process id="invoicePaymentProcess" name="Invoice payment process" isExecutable="true">
+        <startEvent id="startEvent"/>
+        <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="declarePaymentTask"/>
+        <userTask id="declarePaymentTask" name="Customer declares payment"/>
+        <sequenceFlow id="flow2" sourceRef="declarePaymentTask" targetRef="confirmPaymentTask"/>
+        <userTask id="confirmPaymentTask" name="Performer confirms payment"/>
+        <sequenceFlow id="flow3" sourceRef="confirmPaymentTask" targetRef="endEvent"/>
+        <endEvent id="endEvent"/>
+    </process>
+    <bpmndi:BPMNDiagram id="BPMNDiagram_invoicePaymentProcess">
+        <bpmndi:BPMNPlane id="BPMNPlane_invoicePaymentProcess" bpmnElement="invoicePaymentProcess"/>
+    </bpmndi:BPMNDiagram>
+</definitions>

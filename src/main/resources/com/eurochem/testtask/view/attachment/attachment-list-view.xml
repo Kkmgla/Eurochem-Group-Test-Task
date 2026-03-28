@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AttachmentListView.title"
+      focusComponent="attachmentsDataGrid">
+    <data>
+        <collection id="attachmentsDc"
+                    class="com.eurochem.testtask.entity.Attachment">
+            <fetchPlan extends="_base"/>
+            <loader id="attachmentsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Attachment e order by e.id]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="attachmentsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="attachmentsDataGrid.createAction"/>
+                <button id="editButton" action="attachmentsDataGrid.editAction"/>
+                <button id="removeButton" action="attachmentsDataGrid.removeAction"/>
+                <button id="downloadButton"
+                        text="msg://com.eurochem.testtask.view.attachment/downloadSelected"
+                        themeNames="primary"
+                        enabled="false"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="attachmentsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="attachmentsDataGrid"
+                  width="100%"
+                  columnReorderingAllowed="true"
+                  minHeight="20em"
+                  dataContainer="attachmentsDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="fileName"/>
+                <column property="contract"/>
+                <column property="invoice"/>
+                <column property="certificate"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
+

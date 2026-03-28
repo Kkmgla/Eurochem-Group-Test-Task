@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="070-create-certificate" author="eurochem-group-test-task">
+        <createTable tableName="SERVICE_COMPLETION_CERTIFICATE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="STAGE_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="STATUS_ID" type="${uuid.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NUMBER" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DATE" type="timestamp"/>
+            <column name="AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VAT" type="decimal(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TOTAL_AMOUNT" type="decimal(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="varchar(1024)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex indexName="IDX_CERT_STAGE_NUMBER_UNQ"
+                     tableName="SERVICE_COMPLETION_CERTIFICATE" unique="true">
+            <column name="STAGE_ID"/>
+            <column name="NUMBER"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
+

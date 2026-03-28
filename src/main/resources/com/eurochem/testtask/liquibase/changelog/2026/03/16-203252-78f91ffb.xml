@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="ectt">
+        <addUniqueConstraint columnNames="STAGE_ID, NUMBER" constraintName="IDX_CERT_STAGE_NUMBER_UNQ"
+                             tableName="SERVICE_COMPLETION_CERTIFICATE"/>
+    </changeSet>
+    <changeSet id="2" author="ectt">
+        <addUniqueConstraint columnNames="STAGE_ID, NUMBER" constraintName="IDX_INVOICE_STAGE_NUMBER_UNQ"
+                             tableName="INVOICE"/>
+    </changeSet>
+    <changeSet id="3" author="ectt">
+        <addUniqueConstraint columnNames="CONTRACT_ID, NAME" constraintName="IDX_STAGE_CONTRACT_NAME_UNQ"
+                             tableName="STAGE"/>
+    </changeSet>
+    <changeSet id="4" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="CERTIFICATE_ID" baseTableName="ATTACHMENT"
+                                 constraintName="FK_ATTACHMENT_ON_CERTIFICATE" referencedColumnNames="ID"
+                                 referencedTableName="SERVICE_COMPLETION_CERTIFICATE"/>
+    </changeSet>
+    <changeSet id="5" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="CONTRACT_ID" baseTableName="ATTACHMENT"
+                                 constraintName="FK_ATTACHMENT_ON_CONTRACT" referencedColumnNames="ID"
+                                 referencedTableName="CONTRACT"/>
+    </changeSet>
+    <changeSet id="6" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="INVOICE_ID" baseTableName="ATTACHMENT"
+                                 constraintName="FK_ATTACHMENT_ON_INVOICE" referencedColumnNames="ID"
+                                 referencedTableName="INVOICE"/>
+    </changeSet>
+    <changeSet id="7" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="CUSTOMER_ID" baseTableName="CONTRACT"
+                                 constraintName="FK_CONTRACT_ON_CUSTOMER" referencedColumnNames="ID"
+                                 referencedTableName="ORGANIZATION"/>
+    </changeSet>
+    <changeSet id="8" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="CUSTOMER_RESPONSIBLE_ID" baseTableName="CONTRACT"
+                                 constraintName="FK_CONTRACT_ON_CUSTOMER_RESPONSIBLE" referencedColumnNames="ID"
+                                 referencedTableName="ECTT_USER"/>
+    </changeSet>
+    <changeSet id="9" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="PERFORMER_ID" baseTableName="CONTRACT"
+                                 constraintName="FK_CONTRACT_ON_PERFORMER" referencedColumnNames="ID"
+                                 referencedTableName="ORGANIZATION"/>
+    </changeSet>
+    <changeSet id="10" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="PERFORMER_RESPONSIBLE_ID" baseTableName="CONTRACT"
+                                 constraintName="FK_CONTRACT_ON_PERFORMER_RESPONSIBLE" referencedColumnNames="ID"
+                                 referencedTableName="ECTT_USER"/>
+    </changeSet>
+    <changeSet id="11" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="STATUS_ID" baseTableName="CONTRACT"
+                                 constraintName="FK_CONTRACT_ON_STATUS" referencedColumnNames="ID"
+                                 referencedTableName="STATUS"/>
+    </changeSet>
+    <changeSet id="12" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="STAGE_ID" baseTableName="INVOICE" constraintName="FK_INVOICE_ON_STAGE"
+                                 referencedColumnNames="ID" referencedTableName="STAGE"/>
+    </changeSet>
+    <changeSet id="13" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="STAGE_ID" baseTableName="SERVICE_COMPLETION_CERTIFICATE"
+                                 constraintName="FK_SERVICE_COMPLETION_CERTIFICATE_ON_STAGE" referencedColumnNames="ID"
+                                 referencedTableName="STAGE"/>
+    </changeSet>
+    <changeSet id="14" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="STATUS_ID" baseTableName="SERVICE_COMPLETION_CERTIFICATE"
+                                 constraintName="FK_SERVICE_COMPLETION_CERTIFICATE_ON_STATUS" referencedColumnNames="ID"
+                                 referencedTableName="STATUS"/>
+    </changeSet>
+    <changeSet id="15" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="CONTRACT_ID" baseTableName="STAGE"
+                                 constraintName="FK_STAGE_ON_CONTRACT" referencedColumnNames="ID"
+                                 referencedTableName="CONTRACT"/>
+    </changeSet>
+    <changeSet id="16" author="ectt">
+        <addForeignKeyConstraint baseColumnNames="STATUS_ID" baseTableName="STAGE" constraintName="FK_STAGE_ON_STATUS"
+                                 referencedColumnNames="ID" referencedTableName="STATUS"/>
+    </changeSet>
+    <changeSet id="17" author="ectt">
+        <dropIndex indexName="IDX_CERT_STAGE_NUMBER_UNQ" tableName="SERVICE_COMPLETION_CERTIFICATE"/>
+    </changeSet>
+    <changeSet id="18" author="ectt">
+        <dropIndex indexName="IDX_INVOICE_STAGE_NUMBER_UNQ" tableName="INVOICE"/>
+    </changeSet>
+    <changeSet id="19" author="ectt">
+        <dropIndex indexName="IDX_STAGE_CONTRACT_NAME_UNQ" tableName="STAGE"/>
+    </changeSet>
+    <changeSet id="20" author="ectt">
+        <modifyDataType columnName="DESCRIPTION" newDataType="VARCHAR(255)" tableName="STAGE"/>
+    </changeSet>
+    <changeSet id="21" author="ectt">
+        <modifyDataType columnName="REGISTRATION_NUMBER" newDataType="VARCHAR(255)" tableName="ORGANIZATION"/>
+    </changeSet>
+    <changeSet id="22" author="ectt">
+        <modifyDataType columnName="STATUS" newDataType="VARCHAR(255)" tableName="INVOICE"/>
+    </changeSet>
+    <changeSet id="23" author="ectt">
+        <modifyDataType columnName="TAX_NUMBER" newDataType="VARCHAR(255)" tableName="ORGANIZATION"/>
+    </changeSet>
+    <changeSet id="24" author="ectt">
+        <modifyDataType columnName="TYPE" newDataType="VARCHAR(255)" tableName="CONTRACT"/>
+    </changeSet>
+</databaseChangeLog>

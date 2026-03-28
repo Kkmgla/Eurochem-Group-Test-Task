@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://OrganizationListView.title"
+      focusComponent="organizationsDataGrid">
+    <data>
+        <collection id="organizationsDc"
+                    class="com.eurochem.testtask.entity.Organization">
+            <fetchPlan extends="_base"/>
+            <loader id="organizationsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Organization e order by e.name]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="organizationsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="organizationsDataGrid.createAction"/>
+                <button id="editButton" action="organizationsDataGrid.editAction"/>
+                <button id="removeButton" action="organizationsDataGrid.removeAction"/>
+                <button id="refreshFromStubBtn" text="msg://com.eurochem.testtask.view.organization/refreshFromStub" themeNames="primary"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="organizationsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="organizationsDataGrid"
+                  width="100%"
+                  columnReorderingAllowed="true"
+                  minHeight="20em"
+                  dataContainer="organizationsDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="name"/>
+                <column property="taxNumber"/>
+                <column property="registrationNumber"/>
+                <column property="escapeVat"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
+

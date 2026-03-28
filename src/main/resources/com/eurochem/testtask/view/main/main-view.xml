@@ -13,6 +13,12 @@
                               ariaLabel="msg://drawerToggle.ariaLabel"/>
                 <h1 id="viewTitle" classNames="jmix-main-view-title"/>
 
+                <textField id="globalSearchField"
+                           placeholder="msg://com.eurochem.testtask.view.search/globalSearch.placeholder"
+                           clearButtonVisible="true"
+                           width="24em"
+                           classNames="mx-m"/>
+
                 <userMenu id="userMenu"
                           themeNames="tertiary" classNames="ms-auto me-m">
                     <items>

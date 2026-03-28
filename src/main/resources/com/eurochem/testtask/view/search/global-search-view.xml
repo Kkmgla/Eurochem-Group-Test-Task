@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://GlobalSearchView.title"
+      focusComponent="resultsGrid">
+    <data>
+        <keyValueCollection id="resultsDc">
+            <properties>
+                <property name="type" datatype="string"/>
+                <property name="relatedName" datatype="string"/>
+                <property name="title" datatype="string"/>
+                <property name="route" datatype="string"/>
+            </properties>
+        </keyValueCollection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <vbox spacing="true" width="100%">
+            <div>
+                <span id="hintLabel"/>
+            </div>
+            <dataGrid id="resultsGrid" width="100%" height="60vh" dataContainer="resultsDc">
+                <columns>
+                    <column property="type" header="msg://GlobalSearchView.type"/>
+                    <column property="relatedName" header="msg://GlobalSearchView.relatedCol"/>
+                    <column property="title" header="msg://GlobalSearchView.titleCol"/>
+                </columns>
+            </dataGrid>
+        </vbox>
+    </layout>
+</view>
+

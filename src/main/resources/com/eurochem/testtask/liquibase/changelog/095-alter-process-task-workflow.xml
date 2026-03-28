@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="095-alter-process-task-workflow" author="eurochem">
+        <addColumn tableName="PROCESS_TASK">
+            <column name="ASSIGNEE_ID" type="${uuid.type}"/>
+            <column name="STATE" type="varchar(20)"/>
+            <column name="STEP_CODE" type="varchar(80)"/>
+        </addColumn>
+
+        <sql>UPDATE PROCESS_TASK SET STATE = 'DONE' WHERE STATE IS NULL</sql>
+        <addNotNullConstraint tableName="PROCESS_TASK" columnName="STATE" columnDataType="varchar(20)"/>
+
+        <addForeignKeyConstraint baseTableName="PROCESS_TASK" baseColumnNames="ASSIGNEE_ID"
+                                 constraintName="FK_PROCESS_TASK_ASSIGNEE"
+                                 referencedTableName="ECTT_USER" referencedColumnNames="ID"/>
+
+        <createIndex indexName="IDX_PROCESS_TASK_ASSIGNEE_STATE" tableName="PROCESS_TASK">
+            <column name="ASSIGNEE_ID"/>
+            <column name="STATE"/>
+        </createIndex>
+        <createIndex indexName="IDX_PROCESS_TASK_ENTITY_OPEN" tableName="PROCESS_TASK">
+            <column name="ENTITY_TYPE"/>
+            <column name="ENTITY_ID"/>
+            <column name="STATE"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

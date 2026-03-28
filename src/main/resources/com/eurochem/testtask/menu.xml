@@ -2,7 +2,15 @@
 <menu-config xmlns="http://jmix.io/schema/flowui/menu">
 
     <menu id="application" title="msg://com.eurochem.testtask/menu.application.title" opened="true">
+        <item view="GlobalSearch.view" title="msg://com.eurochem.testtask.view.search/GlobalSearchView.title"/>
         <item view="ectt_User.list" title="msg://com.eurochem.testtask.view.user/UserListView.title"/>
+        <item view="Status.list" title="msg://com.eurochem.testtask.view.status/StatusListView.title"/>
+        <item view="Organization.list" title="msg://com.eurochem.testtask.view.organization/OrganizationListView.title"/>
+        <item view="Contract.list" title="msg://com.eurochem.testtask.view.contract/ContractListView.title"/>
+        <item view="Stage.list" title="msg://com.eurochem.testtask.view.stage/StageListView.title"/>
+        <item view="Invoice.list" title="msg://com.eurochem.testtask.view.invoice/InvoiceListView.title"/>
+        <item view="ServiceCompletionCertificate.list" title="msg://com.eurochem.testtask.view.certificate/ServiceCompletionCertificateListView.title"/>
+        <item view="Attachment.list" title="msg://com.eurochem.testtask.view.attachment/AttachmentListView.title"/>
     </menu>
 
 </menu-config>

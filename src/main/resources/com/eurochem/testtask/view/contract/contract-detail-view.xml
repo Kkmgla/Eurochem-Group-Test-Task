@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ContractDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="contractDc"
+                  class="com.eurochem.testtask.entity.Contract">
+            <fetchPlan extends="_base"/>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="contractDc" labelsPosition="TOP">
+            <entityPicker id="customerField" property="customer">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="performerField" property="performer" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <textField id="numberField" property="number" readOnly="true"/>
+            <comboBox id="typeField" property="type"/>
+            <dateTimePicker id="signedDateField" property="signedDate" readOnly="true"/>
+            <dateTimePicker id="dateFromField" property="dateFrom"/>
+            <dateTimePicker id="dateToField" property="dateTo"/>
+            <entityPicker id="customerResponsibleField" property="customerResponsible" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="performerResponsibleField" property="performerResponsible" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="statusField" property="status" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <textField id="customerSignerField" property="customerSigner"/>
+            <textField id="performerSignerField" property="performerSigner"/>
+            <textField id="amountField" property="amount"/>
+            <textField id="vatField" property="vat" readOnly="true"/>
+            <textField id="totalAmountField" property="totalAmount" readOnly="true"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="downloadContractXlsxBtn" text="XLSX"/>
+            <button id="sendToApprovalBtn" text="msg://com.eurochem.testtask.view.contract/sendToApproval" visible="false"/>
+            <button id="reworkCustomerBtn" text="msg://com.eurochem.testtask.view.contract/reworkCustomer" visible="false"/>
+            <button id="activateBtn" text="msg://com.eurochem.testtask.view.contract/approveCustomer" visible="false"/>
+            <button id="completeBtn" text="msg://com.eurochem.testtask.view.contract/complete" visible="false"/>
+            <button id="cancelBtn" text="msg://com.eurochem.testtask.view.contract/cancel" visible="false"/>
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
+

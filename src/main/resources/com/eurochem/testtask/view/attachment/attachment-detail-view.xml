@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AttachmentDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="attachmentDc"
+                  class="com.eurochem.testtask.entity.Attachment">
+            <fetchPlan extends="_base"/>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="attachmentDc">
+            <!-- 20 MiB -->
+            <fileStorageUploadField id="fileField" property="file" maxFileSize="20971520"/>
+            <entityPicker id="contractField" property="contract">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="invoiceField" property="invoice">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="certificateField" property="certificate">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
+

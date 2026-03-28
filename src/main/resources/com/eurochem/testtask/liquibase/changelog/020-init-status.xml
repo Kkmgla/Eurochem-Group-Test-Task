@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="020-init-status" author="eurochem-group-test-task">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM STATUS</sqlCheck>
+        </preConditions>
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000001"/>
+            <column name="CODE" value="new"/>
+            <column name="NAME" value="Новый"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000002"/>
+            <column name="CODE" value="on_approval"/>
+            <column name="NAME" value="На согласовании"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000003"/>
+            <column name="CODE" value="active"/>
+            <column name="NAME" value="Активен"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000004"/>
+            <column name="CODE" value="completed"/>
+            <column name="NAME" value="Завершен"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000005"/>
+            <column name="CODE" value="canceled"/>
+            <column name="NAME" value="Отменен"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000006"/>
+            <column name="CODE" value="on_payment"/>
+            <column name="NAME" value="Не оплачен"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000007"/>
+            <column name="CODE" value="payed"/>
+            <column name="NAME" value="Оплачен"/>
+        </insert>
+
+        <insert tableName="STATUS">
+            <column name="ID" value="00000000-0000-0000-0000-000000000008"/>
+            <column name="CODE" value="exprired"/>
+            <column name="NAME" value="Просрочен"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
+

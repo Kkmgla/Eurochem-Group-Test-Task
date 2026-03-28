@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ServiceCompletionCertificateDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="certificateDc"
+                  class="com.eurochem.testtask.entity.ServiceCompletionCertificate">
+            <fetchPlan extends="_base"/>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="certificateDc">
+            <entityPicker id="stageField" property="stage" required="true">
+                <actions>
+                    <action id="lookup" type="entity_lookup"/>
+                    <action id="open" type="entity_open"/>
+                    <action id="clear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="statusField" property="status" readOnly="true">
+                <actions>
+                    <action id="open" type="entity_open"/>
+                </actions>
+            </entityPicker>
+            <textField id="numberField" property="number" readOnly="true"/>
+            <dateTimePicker id="dateField" property="date" readOnly="true"/>
+            <textField id="amountField" property="amount" readOnly="true"/>
+            <textField id="vatField" property="vat" readOnly="true"/>
+            <textField id="totalAmountField" property="totalAmount" readOnly="true"/>
+            <textField id="descriptionField" property="description" readOnly="true"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="downloadCertificatePdfBtn" text="PDF"/>
+            <button id="confirmReceiptBtn" text="msg://com.eurochem.testtask.view.certificate/confirmReceipt" visible="false"/>
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
+

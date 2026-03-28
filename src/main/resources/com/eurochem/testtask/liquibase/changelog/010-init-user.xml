@@ -54,6 +54,26 @@
             <column name="ACTIVE" valueBoolean="true"/>
         </insert>
 
+        <insert tableName="ECTT_USER" dbms="postgresql, mssql, hsqldb">
+            <column name="ID" value="0d0a1f3e-2d3c-4f2b-9b1f-7b3d0a1f3e2d"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="performer"/>
+            <column name="PASSWORD" value="{noop}performer"/>
+            <column name="ACTIVE" valueBoolean="true"/>
+            <column name="FIRST_NAME" value="Performer"/>
+            <column name="LAST_NAME" value="User"/>
+        </insert>
+
+        <insert tableName="ECTT_USER" dbms="oracle, mysql, mariadb">
+            <column name="ID" value="0d0a1f3e2d3c4f2b9b1f7b3d0a1f3e2d"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="performer"/>
+            <column name="PASSWORD" value="{noop}performer"/>
+            <column name="ACTIVE" valueBoolean="true"/>
+            <column name="FIRST_NAME" value="Performer"/>
+            <column name="LAST_NAME" value="User"/>
+        </insert>
+
     </changeSet>
 
     <changeSet id="4" author="eurochem-group-test-task" context="!cuba">
@@ -70,6 +90,26 @@
             <column name="ID" value="6c9e420a2b7a4c428654a9027ee14083"/>
             <column name="VERSION" value="1"/>
             <column name="USERNAME" value="admin"/>
+            <column name="ROLE_CODE" value="system-full-access"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="5" author="eurochem-group-test-task" context="!cuba">
+
+        <insert tableName="SEC_ROLE_ASSIGNMENT" dbms="postgresql, mssql, hsqldb">
+            <column name="ID" value="1f2e3d4c-5b6a-7988-8776-5e4d3c2b1a0f"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="performer"/>
+            <column name="ROLE_CODE" value="system-full-access"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+
+        <insert tableName="SEC_ROLE_ASSIGNMENT" dbms="oracle, mysql, mariadb">
+            <column name="ID" value="1f2e3d4c5b6a798887765e4d3c2b1a0f"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="performer"/>
             <column name="ROLE_CODE" value="system-full-access"/>
             <column name="ROLE_TYPE" value="resource"/>
         </insert>
